@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Политика конфиденциальности и Условия использования — VesselFit (FitPic)</title>
+    <title>Политика конфиденциальности и Условия использования — VesselFit</title>
+    <script>
+        try {
+            var saved = localStorage.getItem("vf-theme");
+            if (saved === "dark" || saved === "light") {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        } catch (e) {}
+    </script>
     <style>
         :root {
             --primary: #FF6D00;
@@ -11,7 +19,7 @@
             --primary-soft: rgba(255, 109, 0, 0.10);
             --text-main: #0F172A;
             --text-muted: #475569;
-            --bg-page: #F6F8FC;
+            --bg-page: #FFFFFF;
             --bg-card: #FFFFFF;
             --bg-subtle: #F1F5F9;
             --border: #E2E8F0;
@@ -21,22 +29,20 @@
             --accent-amber-soft: rgba(245, 158, 11, 0.12);
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #FF8A2B;
-                --primary-dark: #FF6D00;
-                --primary-soft: rgba(255, 138, 43, 0.14);
-                --text-main: #F8FAFC;
-                --text-muted: #94A3B8;
-                --bg-page: #0B1120;
-                --bg-card: #111827;
-                --bg-subtle: #1E293B;
-                --border: #263248;
-                --accent-green: #34D399;
-                --accent-green-soft: rgba(52, 211, 153, 0.12);
-                --accent-amber: #FBBF24;
-                --accent-amber-soft: rgba(251, 191, 36, 0.14);
-            }
+        :root[data-theme="dark"] {
+            --primary: #FF8A2B;
+            --primary-dark: #FF6D00;
+            --primary-soft: rgba(255, 138, 43, 0.14);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --bg-page: #000000;
+            --bg-card: #161618;
+            --bg-subtle: #222226;
+            --border: #262629;
+            --accent-green: #34D399;
+            --accent-green-soft: rgba(52, 211, 153, 0.12);
+            --accent-amber: #FBBF24;
+            --accent-amber-soft: rgba(251, 191, 36, 0.14);
         }
 
         * {
@@ -286,7 +292,7 @@
         <span class="badge">Официальный документ · 152-ФЗ РФ / RuStore / Google Play</span>
         <h1>Политика конфиденциальности и Условия использования</h1>
         <div class="meta">
-            Мобильное приложение: <strong>VesselFit (FitPic)</strong> • Пакет Android: <code>ru.vesselfit.app</code><br>
+            Мобильное приложение: <strong>VesselFit</strong> • Пакет Android: <code>ru.vesselfit.app</code><br>
             Редакция от: <strong>12 декабря 2026 г.</strong> (вступает в силу с момента публикации)
         </div>
     </div>
@@ -314,7 +320,7 @@
     </nav>
 
     <h2 id="general">1. Общие положения и Оператор персональных данных</h2>
-    <p>Настоящая Политика конфиденциальности (далее — «Политика») и Условия использования с Отказом от ответственности определяют порядок обработки и защиты персональных данных пользователей (далее — «Пользователь», «Вы») мобильного приложения <strong>VesselFit</strong> (также распространяемого под наименованием <strong>FitPic</strong>, далее — «Приложение»).</p>
+    <p>Настоящая Политика конфиденциальности (далее — «Политика») и Условия использования с Отказом от ответственности определяют порядок обработки и защиты персональных данных пользователей (далее — «Пользователь», «Вы») мобильного приложения <strong>VesselFit</strong> (далее — «Приложение»).</p>
     <p>Правообладателем Приложения и Оператором персональных данных (далее — «Оператор») является <strong>Общество с ограниченной ответственностью «ТЛТ» (ООО «ТЛТ»)</strong>, ИНН <code>0300032420</code>, КПП <code>030001001</code>, ОГРН <code>1250300003590</code>, юридический и почтовый адрес: 671056, Республика Бурятия, Иволгинский р-н, с. Сотниково, Земляничный пер., д. 15.</p>
     <p>Политика разработана в соответствии с Федеральным законом РФ от 27.07.2006 № 152-ФЗ «О персональных данных» (включая ст. 18, 18.1, 14–17 и 21), Регламентом ЕС (GDPR), требованиями RuStore, Google Play Developer Policies и Google Health Connect Limited Use Policy.</p>
 
@@ -470,7 +476,7 @@
     <h2 id="disclaimer">10. Отказ от ответственности (Условия использования)</h2>
     <div class="callout callout-warning">
         <div class="callout-title">Важное предупреждение и принятие рисков Пользователем</div>
-        <p>Приложение VesselFit (FitPic) не является медицинским изделием, не заменяет врача или очного тренера и предоставляется на условиях <strong>«как есть» («as is»)</strong>.</p>
+        <p>Приложение VesselFit не является медицинским изделием, не заменяет врача или очного тренера и предоставляется на условиях <strong>«как есть» («as is»)</strong>.</p>
     </div>
     <ul>
         <li><strong>Добровольность и риски тренировок:</strong> все упражнения (приседания, отжимания, выпады, планка, пресс, бёрпи, прыжки, бег, прогулки) выполняются Пользователем добровольно и на свой риск. Оператор (ООО «ТЛТ») и разработчики не проверяют состояние вашего здоровья, условия помещения и реальную биомеханику и <strong>не несут ответственности</strong> за любые травмы, растяжения, ухудшение самочувствия, обострение заболеваний, несчастные случаи или материальный ущерб, возникшие во время или вследствие использования Приложения.</li>
@@ -489,7 +495,7 @@
     </ul>
 
     <div class="footer">
-        © 2026 ООО «ТЛТ» • Приложение VesselFit (FitPic, <code>ru.vesselfit.app</code>). Все права защищены.
+        © 2026 ООО «ТЛТ» • Приложение VesselFit (<code>ru.vesselfit.app</code>). Все права защищены.
     </div>
 </div>
 
