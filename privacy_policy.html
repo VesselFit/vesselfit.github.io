@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности и Условия использования — VesselFit (FitPic)</title>
+    <style>
+        :root {
+            --primary: #FF6D00;
+            --primary-dark: #E65100;
+            --primary-soft: rgba(255, 109, 0, 0.10);
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --bg-page: #F6F8FC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border: #E2E8F0;
+            --accent-green: #10B981;
+            --accent-green-soft: rgba(16, 185, 129, 0.10);
+            --accent-amber: #D97706;
+            --accent-amber-soft: rgba(245, 158, 11, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #FF8A2B;
+                --primary-dark: #FF6D00;
+                --primary-soft: rgba(255, 138, 43, 0.14);
+                --text-main: #F8FAFC;
+                --text-muted: #94A3B8;
+                --bg-page: #0B1120;
+                --bg-card: #111827;
+                --bg-subtle: #1E293B;
+                --border: #263248;
+                --accent-green: #34D399;
+                --accent-green-soft: rgba(52, 211, 153, 0.12);
+                --accent-amber: #FBBF24;
+                --accent-amber-soft: rgba(251, 191, 36, 0.14);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.68;
+            padding: 28px 16px 48px;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 22px 16px;
+                border-radius: 16px;
+            }
+        }
+
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .toc {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+        }
+
+        .toc-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 6px 16px;
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 34px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 14px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--text-main);
+        }
+
+        .callout {
+            background: var(--primary-soft);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 14px 14px 0;
+            margin: 18px 0;
+            font-size: 14.5px;
+        }
+
+        .callout-green {
+            background: var(--accent-green-soft);
+            border-left-color: var(--accent-green);
+        }
+
+        .callout-warning {
+            background: var(--accent-amber-soft);
+            border-left-color: var(--accent-amber);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .callout p {
+            margin-bottom: 0;
+            color: var(--text-main);
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 16px 0 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            min-width: 600px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+            padding-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: var(--text-main);
+        }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            margin-bottom: 16px;
+        }
+        .back-home:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a class="back-home" href="./">← Вернуться на сайт VesselFit</a>
+    <div class="header">
+        <span class="badge">Официальный документ · 152-ФЗ РФ / RuStore / Google Play</span>
+        <h1>Политика конфиденциальности и Условия использования</h1>
+        <div class="meta">
+            Мобильное приложение: <strong>VesselFit (FitPic)</strong> • Пакет Android: <code>ru.vesselfit.app</code><br>
+            Редакция от: <strong>12 декабря 2026 г.</strong> (вступает в силу с момента публикации)
+        </div>
+    </div>
+
+    <div class="callout">
+        <div class="callout-title">Главный принцип — приватность по умолчанию</div>
+        <p>Анализ упражнений по камере, распознавание блюд и оценка порций по фото, диалоги с ИИ-тренером Флинтом, локальные напоминания и хранение ваших дневников работают <strong>непосредственно на вашем смартфоне</strong>. Фотографии еды и видео с камеры никогда не загружаются на сервер Оператора.</p>
+    </div>
+
+    <nav class="toc" aria-label="Содержание">
+        <div class="toc-title">Содержание</div>
+        <div class="toc-grid">
+            <a href="#general">1. Общие положения и Оператор</a>
+            <a href="#purposes">2. Цели, состав данных и сроки (152-ФЗ)</a>
+            <a href="#edge-ai">3. Камера и локальный ИИ (On-Device AI)</a>
+            <a href="#health-connect">4. Google Health Connect (Limited Use)</a>
+            <a href="#sdk-ads">5. Реклама и сторонние SDK</a>
+            <a href="#permissions">6. Системные разрешения Android</a>
+            <a href="#security">7. Защита данных и локализация в РФ</a>
+            <a href="#rights">8. Права пользователя и удаление данных</a>
+            <a href="#age">9. Возраст и изменения Политики</a>
+            <a href="#disclaimer">10. Отказ от ответственности</a>
+            <a href="#contacts">11. Реквизиты и контакты</a>
+        </div>
+    </nav>
+
+    <h2 id="general">1. Общие положения и Оператор персональных данных</h2>
+    <p>Настоящая Политика конфиденциальности (далее — «Политика») и Условия использования с Отказом от ответственности определяют порядок обработки и защиты персональных данных пользователей (далее — «Пользователь», «Вы») мобильного приложения <strong>VesselFit</strong> (также распространяемого под наименованием <strong>FitPic</strong>, далее — «Приложение»).</p>
+    <p>Правообладателем Приложения и Оператором персональных данных (далее — «Оператор») является <strong>Общество с ограниченной ответственностью «ТЛТ» (ООО «ТЛТ»)</strong>, ИНН <code>0300032420</code>, КПП <code>030001001</code>, ОГРН <code>1250300003590</code>, юридический и почтовый адрес: 671056, Республика Бурятия, Иволгинский р-н, с. Сотниково, Земляничный пер., д. 15.</p>
+    <p>Политика разработана в соответствии с Федеральным законом РФ от 27.07.2006 № 152-ФЗ «О персональных данных» (включая ст. 18, 18.1, 14–17 и 21), Регламентом ЕС (GDPR), требованиями RuStore, Google Play Developer Policies и Google Health Connect Limited Use Policy.</p>
+
+    <h2 id="purposes">2. Цели обработки, перечень данных и сроки хранения (ч. 2 ст. 18.1 152-ФЗ)</h2>
+    <p>Оператор обрабатывает только минимально необходимый объём данных, соответствующий заявленным функциям Приложения:</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Цель обработки</th>
+                    <th>Перечень данных</th>
+                    <th>Место и способ обработки</th>
+                    <th>Правовое основание и срок хранения</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Регистрация, вход, смена email и восстановление доступа</strong></td>
+                    <td>Имя/псевдоним, адрес электронной почты (<code>email</code>), локальный солёный хэш пароля (<code>PBKDF2WithHmacSHA256</code>), одноразовые 5-значные коды подтверждения</td>
+                    <td>Автоматизированная обработка по HTTPS; <code>email</code> и временные коды (действуют 15 мин) — на защищённом сервере Оператора в РФ (Yandex Cloud YDB, отправка кодов по SMTP)</td>
+                    <td>Согласие Пользователя и исполнение пользовательского соглашения; до удаления аккаунта или отзыва согласия (коды удаляются после истечения срока)</td>
+                </tr>
+                <tr>
+                    <td><strong>Персональный расчёт КБЖУ, тренировки, дневники и чат Флинта</strong></td>
+                    <td>Пол, возраст, рост, текущий и целевой вес, фитнес-цель, темп, пищевые предпочтения и исключения, шаги, вода, дневник питания (КБЖУ), история тренировок, очки XP, игровые монеты, скины, серии («стрики»), локальный аватар, переписка с Флинтом</td>
+                    <td>Исключительно <strong>локально на устройстве</strong> Пользователя в зашифрованном хранилище (<code>EncryptedSharedPreferences</code>, Android KeyStore AES-256)</td>
+                    <td>Согласие Пользователя; до удаления аккаунта, очистки данных Приложения или его удаления со смартфона</td>
+                </tr>
+                <tr>
+                    <td><strong>Распознавание еды и подсчёт упражнений по камере</strong></td>
+                    <td>Видеопоток с камеры во время тренировки; фотографии блюд и штрихкодов; опционально — цифровой штрихкод или 2–4 слова названия продукта для Open Food Facts</td>
+                    <td>Обработка кадров и фото строго <strong>локально на устройстве</strong> (On-Device AI); в Open Food Facts по HTTPS уходит только штрихкод/название без фото и ПДн</td>
+                    <td>Согласие Пользователя; кадры тренировок удаляются из ОЗУ мгновенно, фото блюд не передаются на сервер</td>
+                </tr>
+                <tr>
+                    <td><strong>Уличные тренировки (GPS) и синхронизация активности</strong></td>
+                    <td>Координаты GPS во время активной пробежки/прогулки; шаги и активные сожжённые калории из датчиков смартфона и Google Health Connect</td>
+                    <td>Локально на устройстве в оперативной памяти и локальном зашифрованном хранилище</td>
+                    <td>Явное системное разрешение Пользователя; до отзыва разрешения или удаления данных Приложения</td>
+                </tr>
+                <tr>
+                    <td><strong>Синхронизация прогресса, наград и стабильности сервиса (VesselFit LiveOps SDK)</strong></td>
+                    <td>Псевдоним, <code>email</code> (или технический ID установки), счётчики активности (длина серии дней, количество выполненных тренировок, баланс игровых монет, число сканов еды), версия Приложения и модель устройства</td>
+                    <td>Автоматизированная обработка по HTTPS на сервере Оператора в РФ (Yandex Cloud Function + YDB Serverless); фото еды, видео с камеры и тексты дневников на сервер не передаются</td>
+                    <td>Согласие Пользователя и исполнение соглашения; до удаления аккаунта (удаляется мгновенно кнопкой «Удалить аккаунт»)</td>
+                </tr>
+                <tr>
+                    <td><strong>Локальные напоминания</strong></td>
+                    <td>Расписание напоминаний, локальный прогресс дня и выбранный скин Флинта</td>
+                    <td>Исключительно локально через Android <code>WorkManager</code> без push-серверов (тихие часы 23:00–08:00)</td>
+                    <td>Согласие Пользователя; отключается в любой момент в «Настройки → Уведомления»</td>
+                </tr>
+                <tr>
+                    <td><strong>Показ рекламы, обновления и отзывы в магазине приложений</strong></td>
+                    <td>Технические параметры устройства (модель, версия Android, язык), IP-адрес, рекламный идентификатор Android (GAID)</td>
+                    <td>Обрабатываются интегрированными Yandex Mobile Ads SDK и RuStore SDK по HTTPS согласно их политикам</td>
+                    <td>Согласие Пользователя / законный интерес; GAID можно сбросить или ограничить в настройках Android</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Категория субъектов ПДн — физические лица, использующие Приложение (Пользователи). Биометрические персональные данные для идентификации личности и специальные категории ПДн на серверах Оператора не собираются и не хранятся.</p>
+
+    <h2 id="edge-ai">3. Камера и локальный ИИ (On-Device Edge AI)</h2>
+    <div class="callout callout-green">
+        <div class="callout-title">100% локальная обработка изображений и видео на смартфоне</div>
+        <p><strong>Тренировки по камере:</strong> видеопоток обрабатывается локальной моделью <strong>Google MediaPipe Pose Landmarker</strong> строго в оперативной памяти устройства. Видео не записывается автоматически, не сохраняется и не передаётся на внешние серверы — кадры уничтожаются сразу после расчёта координат скелета.<br><br>
+        <strong>Сканирование блюд:</strong> фотография блюда анализируется локально встроенным конвейером: визуально-языковой нейросетью (<strong>On-Device VLM <code>llama.cpp</code> / GGUF</strong>), моделью оценки глубины и объёма порции (<strong>Depth Anything V2 Small TFLite</strong>), сканером штрихкодов (<strong>ZXing</strong>) и локальным OCR (<strong>Tesseract 5</strong>). Фотографии блюд <strong>никогда не отправляются</strong> на сервер Оператора или третьим лицам.<br><br>
+        <strong>Открытая база Open Food Facts:</strong> при сканировании штрихкода или поиске упакованного товара Приложение может выполнить HTTPS-запрос к <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">world.openfoodfacts.org</a> (лицензия ODbL), передавая <strong>только штрихкод или 2–4 слова названия продукта</strong>, без фото и без персональных данных.<br><br>
+        <strong>Экспорт и обновление моделей:</strong> сохранение схематичного видео со скелетом (<code>Movies/VesselFit</code>) и карточки прогресса (<code>Pictures/VesselFit</code>) выполняется только по явному нажатию кнопки Пользователем. Загрузка и фоновое дельта-обновление файлов локальных ИИ-моделей (<code>ModelDeltaSyncSdk</code>) выполняются автоматически по защищённому HTTPS без передачи ПДн.</p>
+    </div>
+
+    <h2 id="health-connect">4. Интеграция с Google Health Connect (Limited Use Policy)</h2>
+    <div class="callout callout-green">
+        <div class="callout-title">Ограниченное использование данных здоровья</div>
+        <p>Использование сведений из Google Health Connect (<code>READ_STEPS</code>, <code>READ_ACTIVE_CALORIES_BURNED</code>) полностью соответствует <strong>Google Health Connect Permissions Policy (Limited Use Requirements)</strong>:</p>
+    </div>
+    <ul>
+        <li>Данные о шагах и активных сожжённых калориях используются <strong>исключительно</strong> для отображения и анализа вашего фитнес-прогресса внутри VesselFit.</li>
+        <li>Мы <strong>никогда не продаём, не сдаём в аренду и не передаём</strong> данные Health Connect третьим лицам, рекламным сетям, аналитическим сервисам или брокерам данных.</li>
+        <li>Данные здоровья не применяются для таргетирования рекламы или обучения сторонних моделей искусственного интеллекта.</li>
+    </ul>
+
+    <h2 id="sdk-ads">5. Реклама и сторонние SDK</h2>
+    <p>В Приложении используются только перечисленные ниже сторонние SDK (Google Firebase, Google AdMob и сторонние трекеры поведения не подключены):</p>
+    <ul>
+        <li><strong>Yandex Mobile Ads SDK</strong> (ООО «Яндекс») — используется для показа добровольной вознаграждаемой видеорекламы в Магазине (за игровые монеты) и межстраничной рекламы после завершения тренировок. SDK может обрабатывать технические параметры устройства, IP-адрес и рекламный идентификатор Android (GAID). <strong>Данные о здоровье, Health Connect, антропометрия, фото еды и дневники в рекламный SDK не передаются.</strong> Политика конфиденциальности: <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">yandex.ru/legal/confidential</a>. Управлять персонализацией и сбросить GAID можно в системных настройках Android: <em>Настройки → Google → Реклама</em>.</li>
+        <li><strong>RuStore SDK</strong> (<code>review</code>, <code>appupdate</code>, ООО «ВК») — проверка обновлений Приложения и форма оценки в RuStore. Политика конфиденциальности: <a href="https://www.rustore.ru/legal/privacy/" target="_blank" rel="noopener">rustore.ru/legal/privacy</a>.</li>
+        <li><strong>Google Play Services</strong> (<code>play-services-location</code>, <code>play-services-ads-identifier</code>) — определение координат во время явно запущенной уличной тренировки и получение GAID. Политика конфиденциальности: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+    </ul>
+
+    <h2 id="permissions">6. Системные разрешения Android</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Разрешение Android</th>
+                    <th>Зачем нужно</th>
+                    <th>Обязательно?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>CAMERA</code></td>
+                    <td>Локальный подсчёт упражнений через MediaPipe и локальное сканирование еды / штрихкодов</td>
+                    <td>Нет (только для камеры)</td>
+                </tr>
+                <tr>
+                    <td><code>ACTIVITY_RECOGNITION</code></td>
+                    <td>Подсчёт шагов встроенным шагомером смартфона</td>
+                    <td>Нет (только для шагомера)</td>
+                </tr>
+                <tr>
+                    <td><code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>FOREGROUND_SERVICE_LOCATION</code></td>
+                    <td>Расчёт дистанции и скорости исключительно во время явно запущенной уличной прогулки или пробежки</td>
+                    <td>Нет (фоновой слежки нет)</td>
+                </tr>
+                <tr>
+                    <td><code>POST_NOTIFICATIONS</code></td>
+                    <td>Локальные напоминания Флинта (отключаются в Настройках, тихие часы 23:00–08:00)</td>
+                    <td>Нет</td>
+                </tr>
+                <tr>
+                    <td><code>health.READ_STEPS</code>, <code>health.READ_ACTIVE_CALORIES_BURNED</code></td>
+                    <td>Чтение шагов и сожжённых калорий из Google Health Connect</td>
+                    <td>Нет</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="security">7. Меры защиты данных и локализация в РФ</h2>
+    <ul>
+        <li><strong>Аппаратное шифрование на устройстве:</strong> настройки, профиль и локальные учётные данные шифруются с помощью Jetpack Security (<code>EncryptedSharedPreferences</code>) и аппаратного Android KeyStore по стандарту <strong>AES-256 (SIV/GCM)</strong>.</li>
+        <li><strong>Исключение из облачных резервных копий:</strong> файлы настроек, локальные базы и пользовательские файлы (включая аватар) явно исключены из облачного автобэкапа и переноса данных Android (<code>data_extraction_rules</code> / <code>backup_rules</code>).</li>
+        <li><strong>Локализация баз данных в РФ (ч. 5 ст. 18 152-ФЗ РФ):</strong> первичная запись, систематизация, накопление и хранение серверных учётных данных граждан РФ (<code>email</code> и коды подтверждения) осуществляются на серверах, расположенных на территории Российской Федерации.</li>
+        <li><strong>Защита передачи данных:</strong> все внешние сетевые соединения Приложения осуществляются по защищённому протоколу <strong>HTTPS (TLS)</strong>.</li>
+    </ul>
+
+    <h2 id="rights">8. Права пользователя, отзыв согласия и удаление данных</h2>
+    <p>В соответствии со ст. 14–17 и 21 Федерального закона № 152-ФЗ и GDPR Пользователь вправе:</p>
+    <ul>
+        <li>получать информацию об обработке своих персональных данных и требовать их уточнения, блокирования или уничтожения;</li>
+        <li>изменять данные профиля в любой момент в разделе «Настройки» и отзывать системные разрешения в настройках Android;</li>
+        <li><strong>мгновенно удалить аккаунт и все данные</strong> кнопкой <strong>«Настройки → Удалить аккаунт»</strong> — Приложение безвозвратно удалит локальный профиль, дневники, аватар, временные файлы и отправит на сервер запрос на удаление учётных записей;</li>
+        <li>направить письменный запрос или отзыв согласия на обработку ПДн с привязанного адреса электронной почты на <a href="mailto:VesselFit@yandex.ru">VesselFit@yandex.ru</a> — Оператор прекратит обработку и уничтожит серверные данные в срок <strong>не более 10 рабочих дней</strong> с даты получения обращения (ч. 3–5 ст. 21 152-ФЗ РФ) и направит уведомление об исполнении.</li>
+    </ul>
+
+    <h2 id="age">9. Возрастные ограничения и изменение Политики</h2>
+    <p>Приложение не предназначено для лиц младше <strong>14 лет</strong> (либо иного минимального возраста цифрового согласия без разрешения родителей или законных представителей). Если Оператору станет известно о получении данных лица младше указанного возраста без согласия законного представителя, такие данные будут незамедлительно удалены.</p>
+    <p>Оператор вправе обновлять настоящую Политику при изменении функционала Приложения или законодательства. Актуальная редакция всегда доступна в Приложении (раздел «Настройки → Политика конфиденциальности») и по настоящему адресу с указанием даты обновления.</p>
+
+    <h2 id="disclaimer">10. Отказ от ответственности (Условия использования)</h2>
+    <div class="callout callout-warning">
+        <div class="callout-title">Важное предупреждение и принятие рисков Пользователем</div>
+        <p>Приложение VesselFit (FitPic) не является медицинским изделием, не заменяет врача или очного тренера и предоставляется на условиях <strong>«как есть» («as is»)</strong>.</p>
+    </div>
+    <ul>
+        <li><strong>Добровольность и риски тренировок:</strong> все упражнения (приседания, отжимания, выпады, планка, пресс, бёрпи, прыжки, бег, прогулки) выполняются Пользователем добровольно и на свой риск. Оператор (ООО «ТЛТ») и разработчики не проверяют состояние вашего здоровья, условия помещения и реальную биомеханику и <strong>не несут ответственности</strong> за любые травмы, растяжения, ухудшение самочувствия, обострение заболеваний, несчастные случаи или материальный ущерб, возникшие во время или вследствие использования Приложения.</li>
+        <li><strong>Консультация с врачом и правило остановки:</strong> перед началом нагрузок или сменой рациона проконсультируйтесь с врачом. При появлении боли, головокружения, тошноты, потемнения в глазах, одышки или слабости немедленно остановите тренировку и обратитесь за медицинской помощью.</li>
+        <li><strong>Питание и аллергии:</strong> Приложение не гарантирует точное определение веса порции, КБЖУ и выявление скрытых аллергенов (орехов, глютена, лактозы, сахара, рыбы и др.) по фото, OCR или базе Open Food Facts. При аллергиях, непереносимости и диабете проверяйте состав продуктов самостоятельно.</li>
+        <li><strong>Погрешности ИИ и датчиков:</strong> подсчёт повторений по камере (MediaPipe), распознавание блюд и оценка порций (локальная VLM и Depth Anything V2), шагомер, GPS, Health Connect и советы виртуального тренера носят ориентировочный характер и могут допускать ошибки.</li>
+        <li><strong>Уличные тренировки и приоритет здоровья:</strong> на пробежках и прогулках соблюдайте ПДД и следите за дорогой. Никогда не тренируйтесь через боль или болезнь ради сохранения серии («стрика») или игровых очков XP — здоровье всегда важнее.</li>
+    </ul>
+
+    <h2 id="contacts">11. Атрибуция открытых данных, реквизиты и контакты</h2>
+    <ul>
+        <li><strong>Открытые базы данных:</strong> сведения о пищевой ценности упакованных продуктов могут загружаться из базы <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> на условиях лицензии <strong>ODbL</strong>.</li>
+        <li><strong>Оператор ПДн и Правообладатель:</strong> Общество с ограниченной ответственностью «ТЛТ» (ООО «ТЛТ»), ИНН <code>0300032420</code>, КПП <code>030001001</code>, ОГРН <code>1250300003590</code>.</li>
+        <li><strong>Юридический и почтовый адрес:</strong> 671056, Республика Бурятия, Иволгинский р-н, с. Сотниково, Земляничный пер., д. 15.</li>
+        <li><strong>Email поддержки и запросов субъектов ПДн:</strong> <a href="mailto:VesselFit@yandex.ru">VesselFit@yandex.ru</a>.</li>
+    </ul>
+
+    <div class="footer">
+        © 2026 ООО «ТЛТ» • Приложение VesselFit (FitPic, <code>ru.vesselfit.app</code>). Все права защищены.
+    </div>
+</div>
+
+</body>
+</html>
