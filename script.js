@@ -149,7 +149,7 @@
       ]
     },
     store: {
-      img: "./assets/screen_store.png?v=2710",
+      img: "./assets/screen_store.png?v=2712",
       alt: "Магазин скинов Флинта и заморозок серий VesselFit",
       mascot: "./assets/flint/fox_skin6_happy.webp",
       title: "Магазин костюмов и заморозки серий",
