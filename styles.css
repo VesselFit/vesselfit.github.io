@@ -834,7 +834,7 @@ button {
 }
 
 /* ==========================================================================
-   Full-Bleed Dark Stage: Camera Pose Trainer + Bespoke Biomechanics SVG
+   Full-Bleed Dark Stage: Camera Pose Trainer
    ========================================================================== */
 .section-dark-stage {
   background: var(--stage-dark-bg);
@@ -845,7 +845,7 @@ button {
 
 .camera-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
@@ -880,79 +880,34 @@ button {
 
 .camera-telemetry-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 20px;
-  padding: clamp(24px, 3.5vw, 38px);
+  justify-content: center;
+  padding: clamp(28px, 4vw, 44px);
   border-radius: var(--radius-xl);
   background: var(--stage-dark-surface);
   border: 1px solid var(--stage-dark-line);
 }
 
-.pose-svg-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.pose-svg {
-  width: 100%;
-  max-width: 210px;
-  height: auto;
-}
-
-.pose-bone {
-  stroke: #38BDF8;
-  stroke-width: 4;
-  stroke-linecap: round;
-  transition: opacity 180ms var(--ease-out);
-}
-
-.pose-bone-accent {
-  stroke: var(--accent);
-  stroke-width: 4.5;
-  stroke-linecap: round;
-}
-
-.pose-joint {
-  fill: #FFFFFF;
-  stroke: var(--green);
-  stroke-width: 3;
-}
-
-.pose-angle-arc {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 2.2;
-  stroke-dasharray: 4 3;
-}
-
-.pose-angle-text {
-  fill: var(--green);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 800;
-}
-
 .camera-mascot-col {
+  width: 100%;
+  max-width: 280px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .camera-mascot {
-  width: clamp(132px, 15vw, 176px);
+  width: clamp(156px, 17vw, 208px);
+  height: auto;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
   transition: transform 220ms var(--ease-spring);
 }
 
 .camera-counter-block {
   width: 100%;
-  min-width: 168px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1749,15 +1704,6 @@ button {
   .showcase-aura {
     width: 240px;
     height: 240px;
-  }
-
-  .camera-telemetry-stage {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-  }
-
-  .pose-svg {
-    max-width: 180px;
   }
 
   .section,

@@ -242,102 +242,42 @@
     });
   });
 
-  // 6. Camera Pose Biomechanics Switcher + Live SVG Geometry
+  // 6. Camera Exercise Switcher
   var EXERCISES = {
     squat: {
       note: "Отслеживает угол в коленях и глубину опускания таза с учётом пропорций кадра. Неглубокие наклоны корпуса отсекаются автоматически.",
       count: 20,
       unit: "чистых приседаний",
       pct: 92,
-      mascot: "./assets/flint/fox_skin5_happy.webp",
-      pose: {
-        head: [112, 34],
-        shoulder: [112, 58],
-        elbow: [146, 86],
-        wrist: [174, 76],
-        hip: [96, 122],
-        knee: [148, 144],
-        ankle: [136, 208],
-        arc: "M 126 135 A 24 24 0 0 0 142 166",
-        angleText: "88°",
-        anglePos: [158, 148]
-      }
+      mascot: "./assets/flint/fox_skin5_happy.webp"
     },
     burpee: {
       note: "Фиксирует выход в ровный упор лёжа, быстрый подъём ног и финальный вертикальный прыжок с хлопком над головой.",
       count: 12,
       unit: "бёрпи засчитано",
       pct: 80,
-      mascot: "./assets/flint/fox_skin1_happy.webp",
-      pose: {
-        head: [110, 30],
-        shoulder: [110, 56],
-        elbow: [86, 28],
-        wrist: [104, 10],
-        hip: [110, 122],
-        knee: [116, 168],
-        ankle: [110, 216],
-        arc: "M 96 42 A 20 20 0 0 1 110 74",
-        angleText: "174°",
-        anglePos: [126, 62]
-      }
+      mascot: "./assets/flint/fox_skin1_happy.webp"
     },
     pushup: {
       note: "Контролирует сгибание локтей в нижней точке и прямую линию спины от плеч до щиколоток без провисания поясницы.",
       count: 15,
       unit: "отжиманий в подходе",
       pct: 78,
-      mascot: "./assets/flint/fox_skin6_thumbsup.webp",
-      pose: {
-        head: [42, 118],
-        shoulder: [68, 126],
-        elbow: [84, 162],
-        wrist: [74, 196],
-        hip: [132, 134],
-        knee: [168, 140],
-        ankle: [202, 146],
-        arc: "M 72 146 A 18 18 0 0 0 80 176",
-        angleText: "86°",
-        anglePos: [96, 170]
-      }
+      mascot: "./assets/flint/fox_skin6_thumbsup.webp"
     },
     plank: {
       note: "Секундомер идёт только пока корпус держит прямую горизонталь. При подъёме таза или касании пола коленями таймер ждёт возврата в стойку.",
       count: 45,
       unit: "секунд ровной планки",
       pct: 90,
-      mascot: "./assets/flint/fox_skin2_happy.webp",
-      pose: {
-        head: [40, 130],
-        shoulder: [66, 136],
-        elbow: [68, 178],
-        wrist: [44, 180],
-        hip: [130, 138],
-        knee: [168, 142],
-        ankle: [204, 146],
-        arc: "M 108 137 A 22 22 0 0 1 150 140",
-        angleText: "178°",
-        anglePos: [114, 122]
-      }
+      mascot: "./assets/flint/fox_skin2_happy.webp"
     },
     more: {
       note: "В программу также входят классические и боковые выпады, скручивания на пресс, прыжки бабочкой и упражнение альпинист.",
       count: 9,
       unit: "упражнений с камерой",
       pct: 100,
-      mascot: "./assets/flint/fox_happy.webp",
-      pose: {
-        head: [106, 36],
-        shoulder: [106, 62],
-        elbow: [134, 92],
-        wrist: [154, 78],
-        hip: [104, 126],
-        knee: [152, 144],
-        ankle: [154, 206],
-        arc: "M 130 136 A 22 22 0 0 0 152 166",
-        angleText: "92°",
-        anglePos: [164, 148]
-      }
+      mascot: "./assets/flint/fox_happy.webp"
     }
   };
 
@@ -347,57 +287,7 @@
   var exUnit = document.getElementById("exercise-unit");
   var exBar = document.getElementById("exercise-bar");
   var exMascot = document.getElementById("exercise-mascot");
-  var poseSvg = document.getElementById("pose-svg");
   var countAnimFrame = 0;
-
-  function setLine(id, p1, p2) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.setAttribute("x1", String(p1[0]));
-    el.setAttribute("y1", String(p1[1]));
-    el.setAttribute("x2", String(p2[0]));
-    el.setAttribute("y2", String(p2[1]));
-  }
-
-  function setCircle(id, p) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.setAttribute("cx", String(p[0]));
-    el.setAttribute("cy", String(p[1]));
-  }
-
-  function updatePoseSvg(pose) {
-    if (!poseSvg || !pose) return;
-    var headCircle = poseSvg.querySelector("circle");
-    if (headCircle) {
-      headCircle.setAttribute("cx", String(pose.head[0]));
-      headCircle.setAttribute("cy", String(pose.head[1]));
-    }
-    setLine("bone-torso", [pose.shoulder[0], pose.shoulder[1] - 6], pose.hip);
-    setLine("bone-arm-u", pose.shoulder, pose.elbow);
-    setLine("bone-arm-l", pose.elbow, pose.wrist);
-    setLine("bone-thigh", pose.hip, pose.knee);
-    setLine("bone-shin", pose.knee, pose.ankle);
-
-    var joints = poseSvg.querySelectorAll(".pose-joint");
-    if (joints[0]) {
-      joints[0].setAttribute("cx", String(pose.shoulder[0]));
-      joints[0].setAttribute("cy", String(pose.shoulder[1]));
-    }
-    setCircle("joint-elbow", pose.elbow);
-    setCircle("joint-hip", pose.hip);
-    setCircle("joint-knee", pose.knee);
-    setCircle("joint-ankle", pose.ankle);
-
-    var arc = document.getElementById("pose-arc");
-    if (arc) arc.setAttribute("d", pose.arc);
-    var label = document.getElementById("pose-angle-label");
-    if (label) {
-      label.textContent = pose.angleText;
-      label.setAttribute("x", String(pose.anglePos[0]));
-      label.setAttribute("y", String(pose.anglePos[1]));
-    }
-  }
 
   function animateCounter(el, target) {
     if (!el) return;
@@ -437,7 +327,6 @@
       if (exUnit) exUnit.textContent = data.unit;
       if (exBar) exBar.style.width = data.pct + "%";
       if (exMascot) exMascot.src = data.mascot;
-      updatePoseSvg(data.pose);
     });
   });
 
