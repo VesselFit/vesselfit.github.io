@@ -1601,25 +1601,47 @@ button {
   gap: 14px;
 }
 
+.download-option-heading {
+  min-width: 0;
+}
+
 .download-option-logo {
   flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
+.download-option-logo-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.download-option-logo-padded {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.download-option-logo-padded img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
 .download-option h2 {
   margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: var(--text-h2);
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .download-option-sub {
