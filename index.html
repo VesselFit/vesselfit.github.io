@@ -16,7 +16,8 @@
   <link rel="apple-touch-icon" href="./assets/fox_badge.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="./assets/plus-jakarta-sans.ttf" as="font" type="font/ttf" crossorigin>
   <script>
     (function () {
       try {
@@ -27,7 +28,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=2800">
+  <link rel="stylesheet" href="./styles.css?v=2805">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -117,92 +118,129 @@
   <main id="main-content">
     <section class="hero" id="top">
       <div class="hero-canvas" aria-hidden="true"></div>
-      <div class="shell">
-        <div class="hero-head">
-          <h1 class="hero-title">
-            <span class="hero-line">Фитнес и еда</span>
-            <span class="hero-line hero-line-inline">
-              вместе с
-              <img
-                class="hero-inline-mascot"
-                src="./assets/flint/fox_happy.webp"
-                alt="Лис Флинт"
-                width="84"
-                height="84"
-              >
-              Флинтом
-            </span>
-          </h1>
+      <div class="shell hero-inner">
+        <h1 class="hero-title">
+          <span class="hero-line">Фитнес и еда</span>
+          <span class="hero-line hero-line-inline">
+            прямо
+            <img
+              class="hero-inline-mascot"
+              src="./assets/flint/fox_happy.webp"
+              alt="Лис Флинт"
+              width="92"
+              height="92"
+            >
+            в телефоне
+          </span>
+        </h1>
 
-          <p class="hero-copy">
-            Камера считает чистые повторы, локальная нейросеть разбирает тарелку по фото, а ваш личный прогресс остаётся внутри телефона.
-          </p>
+        <p class="hero-copy">
+          Камера считает повторы, локальная нейросеть разбирает тарелку по фото, а Флинт держит ваш ритм каждый день.
+        </p>
 
-          <div class="hero-action">
-            <a
-              class="tactile-btn tactile-btn-lg js-rustore-link"
-              href="https://www.rustore.ru/catalog/app/ru.vesselfit.app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Скачать бесплатно в RuStore</a>
-          </div>
+        <div class="hero-action">
+          <a
+            class="tactile-btn tactile-btn-lg js-rustore-link"
+            href="https://www.rustore.ru/catalog/app/ru.vesselfit.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Скачать бесплатно в RuStore</a>
         </div>
 
-        <div class="workbench-wrap" id="screens">
-          <div class="segmented-bar" role="tablist" aria-label="Экраны приложения VesselFit" id="screen-tabs">
-            <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-screen="main">Главная</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="food">Сканер еды</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="workout">Тренировки</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="chat">Чат с Флинтом</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="store">Магазин</button>
+        <div class="hero-stage" id="hero-stage">
+          <figure class="hero-flank hero-flank-left">
+            <img
+              src="./assets/flint/fox_hardcore_skin_thumbsup.webp"
+              alt="Флинт в костюме шеф-повара показывает класс"
+              width="250"
+              height="250"
+            >
+          </figure>
+
+          <figure class="device-frame hero-device">
+            <div class="device-camera" aria-hidden="true"></div>
+            <img
+              src="./assets/screen_main.png?v=2710"
+              alt="Главный экран VesselFit: дневные шаги, калории, вода и совет Флинта"
+              width="320"
+              height="693"
+              fetchpriority="high"
+            >
+          </figure>
+
+          <figure class="hero-flank hero-flank-right">
+            <img
+              src="./assets/flint/fox_skin6_happy.webp"
+              alt="Супер-Флинт празднует выполненную цель"
+              width="250"
+              height="250"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="shell">
+        <div class="section-intro reveal">
+          <h2>Пять экранов на каждый день</h2>
+          <p>
+            Переключайте разделы, чтобы увидеть живой интерфейс VesselFit: сводку активности, фото-сканер еды, камеру тренировок, диалог с Флинтом и магазин костюмов.
+          </p>
+        </div>
+
+        <div class="segmented-bar reveal" role="tablist" aria-label="Экраны приложения VesselFit" id="screen-tabs">
+          <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-screen="main">Главная</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="food">Сканер еды</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="workout">Тренировки</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="chat">Чат с Флинтом</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-screen="store">Магазин</button>
+        </div>
+
+        <div class="showcase-workbench reveal" aria-live="polite">
+          <div class="showcase-visual" id="showcase-visual">
+            <div class="showcase-aura" id="showcase-aura" aria-hidden="true"></div>
+            <img
+              class="showcase-mascot"
+              id="screen-mascot"
+              src="./assets/flint/fox_happy.webp"
+              alt="Флинт рядом с экраном приложения"
+              width="206"
+              height="206"
+            >
+            <figure class="device-frame stage-device">
+              <div class="device-camera" aria-hidden="true"></div>
+              <img
+                id="screen-image"
+                src="./assets/screen_main.png?v=2710"
+                alt="Главный экран VesselFit: дневные шаги, калории, вода и совет Флинта"
+                width="286"
+                height="620"
+              >
+            </figure>
           </div>
 
-          <div class="showcase-workbench" aria-live="polite">
-            <div class="showcase-visual" id="showcase-visual">
-              <div class="showcase-aura" id="showcase-aura" aria-hidden="true"></div>
-              <img
-                class="showcase-mascot"
-                id="screen-mascot"
-                src="./assets/flint/fox_happy.webp"
-                alt="Флинт рядом с экраном приложения"
-                width="206"
-                height="206"
-              >
-              <figure class="device-frame" id="hero-device">
-                <div class="device-camera" aria-hidden="true"></div>
-                <img
-                  id="screen-image"
-                  src="./assets/screen_main.png?v=2710"
-                  alt="Главный экран VesselFit: дневные шаги, калории, вода и совет Флинта"
-                  width="286"
-                  height="620"
-                  fetchpriority="high"
-                >
-              </figure>
-            </div>
+          <div class="showcase-details">
+            <h3 id="screen-title">Дневная сводка без лишнего шума</h3>
+            <p id="screen-description">
+              На стартовом экране собраны шаги, баланс калорий и воды, серия дней подряд и совет Флинта. Все цифры обновляются с датчиков смартфона в реальном времени.
+            </p>
 
-            <div class="showcase-details">
-              <h2 id="screen-title">Дневная сводка без лишнего шума</h2>
-              <p id="screen-description">
-                На стартовом экране собраны шаги, баланс калорий и воды, серия дней подряд и совет Флинта. Все цифры обновляются с датчиков смартфона в реальном времени.
-              </p>
-
-              <div class="duo-meter" aria-label="Пример дневного прогресса">
-                <div class="duo-meter-head">
-                  <span class="duo-meter-label" id="meter-label">Дневная цель шагов</span>
-                  <span class="duo-meter-value tabular" id="meter-value">7 840 / 10 000</span>
-                </div>
-                <div class="duo-progress-track">
-                  <div class="duo-progress-fill" id="meter-fill" style="width: 78%"></div>
-                </div>
+            <div class="duo-meter" aria-label="Пример дневного прогресса">
+              <div class="duo-meter-head">
+                <span class="duo-meter-label" id="meter-label">Дневная цель шагов</span>
+                <span class="duo-meter-value tabular" id="meter-value">7 840 / 10 000</span>
               </div>
-
-              <ul class="clean-list" id="screen-highlights">
-                <li>Синхронизация с шагомером смартфона и Google Health Connect</li>
-                <li>Живые напоминания Флинта с режимом тишины ночью</li>
-                <li>Виджет серии дней прямо на рабочий стол Android</li>
-              </ul>
+              <div class="duo-progress-track">
+                <div class="duo-progress-fill" id="meter-fill" style="width: 78%"></div>
+              </div>
             </div>
+
+            <ul class="clean-list" id="screen-highlights">
+              <li>Синхронизация с шагомером смартфона и Google Health Connect</li>
+              <li>Живые напоминания Флинта с режимом тишины ночью</li>
+              <li>Виджет серии дней прямо на рабочий стол Android</li>
+            </ul>
           </div>
         </div>
       </div>
