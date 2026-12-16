@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  var API_BASE = "https://functions.yandexcloud.net/d4etiipheuend1karoir";
   var root = document.documentElement;
   root.classList.add("js-ready");
 
@@ -9,7 +10,7 @@
   var isSubpage = document.body && document.body.classList.contains("page-subpage");
   function syncHeaderScroll() {
     if (!header) return;
-    if (isSubpage || window.scrollY > 18) {
+    if (isSubpage || window.scrollY > 16) {
       header.classList.add("is-scrolled");
     } else {
       header.classList.remove("is-scrolled");
@@ -18,7 +19,7 @@
   syncHeaderScroll();
   window.addEventListener("scroll", syncHeaderScroll, { passive: true });
 
-  // 2. Theme toggle (Light #F8FAFC <-> Dark OLED #000000) + theme-color sync
+  // 2. Theme toggle + theme-color sync
   var themeToggle = document.getElementById("theme-toggle");
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
   function getEffectiveTheme() {
@@ -28,7 +29,7 @@
   }
   function syncThemeColorMeta() {
     if (!themeColorMeta) return;
-    themeColorMeta.setAttribute("content", getEffectiveTheme() === "dark" ? "#000000" : "#F8FAFC");
+    themeColorMeta.setAttribute("content", getEffectiveTheme() === "dark" ? "#070A12" : "#F5F7FA");
   }
   syncThemeColorMeta();
   if (themeToggle) {
@@ -42,7 +43,7 @@
     });
   }
 
-  // 3. Mobile menu drawer (Escape + outside click)
+  // 3. Mobile menu drawer
   var menuToggle = document.getElementById("menu-toggle");
   var mobileDrawer = document.getElementById("mobile-drawer");
   function closeMobileDrawer() {
@@ -72,20 +73,37 @@
       }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 960 && !mobileDrawer.hasAttribute("hidden")) {
+      if (window.innerWidth > 980 && !mobileDrawer.hasAttribute("hidden")) {
         closeMobileDrawer();
       }
     });
   }
 
-  // 4. Interactive 5-Screen Showcase + DuoProgressBar
+  // 4. Sync dynamic RuStore URL from public_config
+  if (typeof fetch === "function") {
+    fetch(API_BASE + "?action=public_config", { method: "GET", headers: { Accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (payload) {
+        var url = payload && payload.config && typeof payload.config.rustore_url === "string"
+          ? payload.config.rustore_url.trim()
+          : "";
+        if (url && /^https?:\/\//i.test(url)) {
+          document.querySelectorAll(".js-rustore-link").forEach(function (a) {
+            a.setAttribute("href", url);
+          });
+        }
+      })
+      .catch(function () {});
+  }
+
+  // 5. Opening 5-Screen Interactive Workbench
   var SCREENS = {
     main: {
       img: "./assets/screen_main.png?v=2710",
-      alt: "Главный экран VesselFit: шаги, калории, вода и совет Флинта",
+      alt: "Главный экран VesselFit: дневные шаги, калории, вода и совет Флинта",
       mascot: "./assets/flint/fox_happy.webp",
       title: "Дневная сводка без лишнего шума",
-      description: "На стартовом экране собраны шаги, баланс калорий и воды, серия дней подряд и персональный совет Флинта. Все показатели обновляются с аппаратных датчиков смартфона.",
+      description: "На стартовом экране собраны шаги, баланс калорий и воды, серия дней подряд и совет Флинта. Все цифры обновляются с датчиков смартфона в реальном времени.",
       meterLabel: "Дневная цель шагов",
       meterValue: "7 840 / 10 000",
       meterPct: 78,
@@ -93,7 +111,7 @@
       aura: "radial-gradient(circle, rgba(255, 109, 0, 0.22) 0%, transparent 70%)",
       highlights: [
         "Синхронизация с шагомером смартфона и Google Health Connect",
-        "Умные нешаблонные уведомления с эмоциями Флинта и тихими часами ночью",
+        "Живые напоминания Флинта с режимом тишины ночью",
         "Виджет серии дней прямо на рабочий стол Android"
       ]
     },
@@ -102,33 +120,33 @@
       alt: "Экран дневника питания и фото-сканера VesselFit",
       mascot: "./assets/flint/fox_hardcore_skin_thumbsup.webp",
       title: "Распознавание блюд и порции по фото",
-      description: "Сделайте снимок тарелки: встроенная VLM описывает блюдо своими словами, модель 3D-глубины оценивает граммовку, а сканер ZXing и OCR читают штрихкоды и этикетки.",
+      description: "Сделайте снимок тарелки: встроенная VLM определяет блюдо, модель 3D-глубины оценивает граммовку, а сканер ZXing и OCR читают штрихкоды и этикетки.",
       meterLabel: "Дневной баланс калорий",
       meterValue: "1 420 / 2 100 ккал",
       meterPct: 68,
       meterColor: "#10B981",
       aura: "radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, transparent 70%)",
       highlights: [
-        "Офлайн VLM на телефоне без отправки фотографий блюд на сервер",
-        "Индекс полезности, подробный БЖУ и редактирование граммовки",
-        "Мгновенный ввод текстом, по штрихкоду или таблице на упаковке"
+        "Локальная VLM в телефоне без отправки фотографий еды на сервер",
+        "Подробный расчёт БЖУ, альтернативы блюд и быстрая правка веса",
+        "Ввод текстом, по штрихкоду или по фото таблицы пищевой ценности"
       ]
     },
     workout: {
       img: "./assets/screen_workout.png?v=2710",
       alt: "Экран тренировок и выбора нагрузки VesselFit",
       mascot: "./assets/flint/fox_skin1_happy.webp",
-      title: "Тренировки с подсчётом техники по камере",
-      description: "Выбирайте уровень сложности от лёгкой разминки до супер-тренировки. MediaPipe Pose отслеживает ключевые суставы, засчитывает чистые повторы и ведёт подход голосом.",
-      meterLabel: "Активность тренировки",
+      title: "Домашние тренировки по камере",
+      description: "Выбирайте комфортный уровень от разминки до интенсивных кругов. MediaPipe Pose отслеживает суставы, считает чистые повторы и ведёт подход голосом.",
+      meterLabel: "Активность за тренировку",
       meterValue: "340 / 400 ккал",
       meterPct: 85,
       meterColor: "#FF6D00",
       aura: "radial-gradient(circle, rgba(255, 109, 0, 0.24) 0%, transparent 70%)",
       highlights: [
-        "Девять упражнений: бёрпи, приседания, отжимания, планка, пресс, выпады и другие",
-        "Подсчёт с защитой от неполных повторов и сбоев ракурса",
-        "Опциональная запись схематичного видео со скелетом на память"
+        "Девять упражнений: приседания, бёрпи, отжимания, планка, пресс, выпады и другие",
+        "Защита от неполных повторов с поправкой на пропорции кадра",
+        "Необязательная запись схематичного видео со скелетом в галерею"
       ]
     },
     chat: {
@@ -136,33 +154,33 @@
       alt: "Экран чата с ИИ-тренером Флинтом",
       mascot: "./assets/flint/fox_notes.webp",
       title: "Личный диалог с Флинтом на устройстве",
-      description: "Спрашивайте про замену продуктов, баланс белка, режим воды или разминку. Флинт видит ваши дневные показатели и отвечает локально без передачи переписки наружу.",
+      description: "Спрашивайте про замену продуктов, добор белка, водный режим или разминку. Флинт учитывает ваши дневные показатели и отвечает без передачи чата наружу.",
       meterLabel: "Норма воды за день",
       meterValue: "1,8 / 2,5 л",
       meterPct: 72,
-      meterColor: "#007AFF",
-      aura: "radial-gradient(circle, rgba(0, 122, 255, 0.22) 0%, transparent 70%)",
+      meterColor: "#0284C7",
+      aura: "radial-gradient(circle, rgba(2, 132, 199, 0.22) 0%, transparent 70%)",
       highlights: [
-        "Быстрые подсказки по питанию, восстановлению и режиму воды",
-        "Голосовой ввод прямо в чате без лишнего набора текста",
-        "История диалогов зашифрована локально на смартфоне"
+        "Персональные подсказки по рациону, восстановлению и режиму воды",
+        "Удобный голосовой ввод вопроса без долгого набора на клавиатуре",
+        "Шифрование истории сообщений и памяти тренера на смартфоне"
       ]
     },
     store: {
       img: "./assets/screen_store.png?v=2712",
-      alt: "Магазин скинов Флинта и заморозок серий VesselFit",
+      alt: "Магазин образов Флинта и заморозок серий VesselFit",
       mascot: "./assets/flint/fox_skin6_happy.webp",
-      title: "Магазин костюмов и заморозки серий",
-      description: "За каждое упражнение и закрытый день вы получаете игровые монеты. Тратьте их на заморозку серии в загруженные дни и открывайте восемь уникальных образов Флинта.",
+      title: "Костюмы Флинта и заморозки серии",
+      description: "За закрытые подходы и активные дни начисляются монеты. Ими можно защитить серию дней в плотном графике и открыть все восемь образов Флинта.",
       meterLabel: "Коллекция образов Флинта",
       meterValue: "8 костюмов",
       meterPct: 100,
-      meterColor: "#FFB800",
-      aura: "radial-gradient(circle, rgba(255, 184, 0, 0.26) 0%, transparent 70%)",
+      meterColor: "#D97706",
+      aura: "radial-gradient(circle, rgba(217, 119, 6, 0.24) 0%, transparent 70%)",
       highlights: [
-        "Заморозки сохраняют серию дней при пропуске тренировки",
-        "Восемь костюмов с десятью эмоциями у каждого образа",
-        "Монеты зарабатываются активностью или за добровольный просмотр ролика"
+        "Заморозка автоматически спасает серию дней при вынужденном пропуске",
+        "Восемь костюмов с десятью живыми реакциями у каждого образа",
+        "Подарки и бонусы от команды проекта прямо во вкладке уведомлений"
       ]
     }
   };
@@ -178,7 +196,6 @@
   var meterFill = document.getElementById("meter-fill");
   var showcaseAura = document.getElementById("showcase-aura");
 
-  // Preload 5 screenshots so tab switching is instant
   Object.keys(SCREENS).forEach(function (k) {
     var pre = new Image();
     pre.src = SCREENS[k].img;
@@ -200,16 +217,13 @@
         screenImage.src = data.img;
         screenImage.alt = data.alt;
       }
-      if (screenMascot) {
-        screenMascot.src = data.mascot;
-      }
+      if (screenMascot) screenMascot.src = data.mascot;
       if (screenTitle) screenTitle.textContent = data.title;
       if (screenDesc) screenDesc.textContent = data.description;
       if (meterLabel) meterLabel.textContent = data.meterLabel;
       if (meterValue) {
         meterValue.textContent = data.meterValue;
-        var textColor = data.meterColor === "#FFB800" && getEffectiveTheme() !== "dark" ? "#B45309" : data.meterColor;
-        meterValue.style.color = textColor;
+        meterValue.style.color = data.meterColor === "#D97706" && getEffectiveTheme() === "dark" ? "#FBBF24" : data.meterColor;
       }
       if (meterFill) {
         meterFill.style.width = data.meterPct + "%";
@@ -218,7 +232,7 @@
       if (showcaseAura) showcaseAura.style.background = data.aura;
 
       if (screenHighlights) {
-        screenHighlights.innerHTML = "";
+        screenHighlights.textContent = "";
         data.highlights.forEach(function (item) {
           var li = document.createElement("li");
           li.textContent = item;
@@ -228,42 +242,102 @@
     });
   });
 
-  // 5. Interactive Camera Exercise Switcher (rememberAnimatedInt count-up)
+  // 6. Camera Pose Biomechanics Switcher + Live SVG Geometry
   var EXERCISES = {
-    burpee: {
-      note: "Фиксирует выход в упор лёжа, подъём и обязательный прыжок вверх. Работает под любым углом камеры и с мягким приземлением.",
-      count: 12,
-      unit: "повторений засчитано",
-      pct: 80,
-      mascot: "./assets/flint/fox_skin1_happy.webp"
-    },
     squat: {
-      note: "Отслеживает угол в коленях и глубину таза с поправкой на пропорции экрана. Не засчитывает неглубокие наклоны корпуса.",
+      note: "Отслеживает угол в коленях и глубину опускания таза с учётом пропорций кадра. Неглубокие наклоны корпуса отсекаются автоматически.",
       count: 20,
       unit: "чистых приседаний",
       pct: 92,
-      mascot: "./assets/flint/fox_skin5_happy.webp"
+      mascot: "./assets/flint/fox_skin5_happy.webp",
+      pose: {
+        head: [112, 34],
+        shoulder: [112, 58],
+        elbow: [146, 86],
+        wrist: [174, 76],
+        hip: [96, 122],
+        knee: [148, 144],
+        ankle: [136, 208],
+        arc: "M 126 135 A 24 24 0 0 0 142 166",
+        angleText: "88°",
+        anglePos: [158, 148]
+      }
+    },
+    burpee: {
+      note: "Фиксирует выход в ровный упор лёжа, быстрый подъём ног и финальный вертикальный прыжок с хлопком над головой.",
+      count: 12,
+      unit: "бёрпи засчитано",
+      pct: 80,
+      mascot: "./assets/flint/fox_skin1_happy.webp",
+      pose: {
+        head: [110, 30],
+        shoulder: [110, 56],
+        elbow: [86, 28],
+        wrist: [104, 10],
+        hip: [110, 122],
+        knee: [116, 168],
+        ankle: [110, 216],
+        arc: "M 96 42 A 20 20 0 0 1 110 74",
+        angleText: "174°",
+        anglePos: [126, 62]
+      }
     },
     pushup: {
-      note: "Контролирует сгибание локтей и ровную линию корпуса в упоре лёжа. Помогает держать стабильный темп без провисания поясницы.",
+      note: "Контролирует сгибание локтей в нижней точке и прямую линию спины от плеч до щиколоток без провисания поясницы.",
       count: 15,
       unit: "отжиманий в подходе",
-      pct: 75,
-      mascot: "./assets/flint/fox_skin6_thumbsup.webp"
+      pct: 78,
+      mascot: "./assets/flint/fox_skin6_thumbsup.webp",
+      pose: {
+        head: [42, 118],
+        shoulder: [68, 126],
+        elbow: [84, 162],
+        wrist: [74, 196],
+        hip: [132, 134],
+        knee: [168, 140],
+        ankle: [202, 146],
+        arc: "M 72 146 A 18 18 0 0 0 80 176",
+        angleText: "86°",
+        anglePos: [96, 170]
+      }
     },
     plank: {
-      note: "Секундомер тикает только пока корпус выстроен в прямую линию. Если таз провис или колени коснулись пола, отсчёт встаёт на паузу.",
+      note: "Секундомер идёт только пока корпус держит прямую горизонталь. При подъёме таза или касании пола коленями таймер ждёт возврата в стойку.",
       count: 45,
       unit: "секунд ровной планки",
       pct: 90,
-      mascot: "./assets/flint/fox_skin2_happy.webp"
+      mascot: "./assets/flint/fox_skin2_happy.webp",
+      pose: {
+        head: [40, 130],
+        shoulder: [66, 136],
+        elbow: [68, 178],
+        wrist: [44, 180],
+        hip: [130, 138],
+        knee: [168, 142],
+        ankle: [204, 146],
+        arc: "M 108 137 A 22 22 0 0 1 150 140",
+        angleText: "178°",
+        anglePos: [114, 122]
+      }
     },
     more: {
-      note: "В наборе также скручивания на пресс, классические и боковые выпады, джампинг джек и упражнение альпинист.",
+      note: "В программу также входят классические и боковые выпады, скручивания на пресс, прыжки бабочкой и упражнение альпинист.",
       count: 9,
       unit: "упражнений с камерой",
       pct: 100,
-      mascot: "./assets/flint/fox_happy.webp"
+      mascot: "./assets/flint/fox_happy.webp",
+      pose: {
+        head: [106, 36],
+        shoulder: [106, 62],
+        elbow: [134, 92],
+        wrist: [154, 78],
+        hip: [104, 126],
+        knee: [152, 144],
+        ankle: [154, 206],
+        arc: "M 130 136 A 22 22 0 0 0 152 166",
+        angleText: "92°",
+        anglePos: [164, 148]
+      }
     }
   };
 
@@ -273,7 +347,57 @@
   var exUnit = document.getElementById("exercise-unit");
   var exBar = document.getElementById("exercise-bar");
   var exMascot = document.getElementById("exercise-mascot");
+  var poseSvg = document.getElementById("pose-svg");
   var countAnimFrame = 0;
+
+  function setLine(id, p1, p2) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute("x1", String(p1[0]));
+    el.setAttribute("y1", String(p1[1]));
+    el.setAttribute("x2", String(p2[0]));
+    el.setAttribute("y2", String(p2[1]));
+  }
+
+  function setCircle(id, p) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute("cx", String(p[0]));
+    el.setAttribute("cy", String(p[1]));
+  }
+
+  function updatePoseSvg(pose) {
+    if (!poseSvg || !pose) return;
+    var headCircle = poseSvg.querySelector("circle");
+    if (headCircle) {
+      headCircle.setAttribute("cx", String(pose.head[0]));
+      headCircle.setAttribute("cy", String(pose.head[1]));
+    }
+    setLine("bone-torso", [pose.shoulder[0], pose.shoulder[1] - 6], pose.hip);
+    setLine("bone-arm-u", pose.shoulder, pose.elbow);
+    setLine("bone-arm-l", pose.elbow, pose.wrist);
+    setLine("bone-thigh", pose.hip, pose.knee);
+    setLine("bone-shin", pose.knee, pose.ankle);
+
+    var joints = poseSvg.querySelectorAll(".pose-joint");
+    if (joints[0]) {
+      joints[0].setAttribute("cx", String(pose.shoulder[0]));
+      joints[0].setAttribute("cy", String(pose.shoulder[1]));
+    }
+    setCircle("joint-elbow", pose.elbow);
+    setCircle("joint-hip", pose.hip);
+    setCircle("joint-knee", pose.knee);
+    setCircle("joint-ankle", pose.ankle);
+
+    var arc = document.getElementById("pose-arc");
+    if (arc) arc.setAttribute("d", pose.arc);
+    var label = document.getElementById("pose-angle-label");
+    if (label) {
+      label.textContent = pose.angleText;
+      label.setAttribute("x", String(pose.anglePos[0]));
+      label.setAttribute("y", String(pose.anglePos[1]));
+    }
+  }
 
   function animateCounter(el, target) {
     if (!el) return;
@@ -284,7 +408,7 @@
     if (countAnimFrame) cancelAnimationFrame(countAnimFrame);
     var startVal = parseInt(el.textContent, 10) || 0;
     var startTime = performance.now();
-    var duration = 360;
+    var duration = 300;
     function tick(now) {
       var t = Math.min(1, (now - startTime) / duration);
       var eased = 1 - Math.pow(1 - t, 3);
@@ -313,66 +437,67 @@
       if (exUnit) exUnit.textContent = data.unit;
       if (exBar) exBar.style.width = data.pct + "%";
       if (exMascot) exMascot.src = data.mascot;
+      updatePoseSvg(data.pose);
     });
   });
 
-  // 6. Interactive 8-Skin Flint Wardrobe + Tap for Emotion
+  // 7. Interactive 8-Skin Flint Wardrobe
   var SKINS = {
     default: {
       name: "Классический Флинт",
       price: "Базовый образ с первого дня",
       accent: "orange",
       emotions: ["./assets/flint/fox_happy.webp", "./assets/flint/fox_thumbsup.webp", "./assets/flint/fox_point.webp", "./assets/flint/fox_notes.webp"],
-      quote: "«Начни с пяти минут разминки и стакана воды: стабильный ритм всегда побеждает редкие рывки.»"
+      quote: "«Начни с пяти минут разминки и стакана воды: спокойный ежедневный ритм всегда побеждает редкие рывки.»"
     },
     karate: {
-      name: "Флинт-Каратист",
+      name: "Флинт Каратист",
       price: "Магазин: 500 монет",
       accent: "orange",
       emotions: ["./assets/flint/fox_skin1_happy.webp", "./assets/flint/fox_skin1_thumbsup.webp"],
       quote: "«Чёрный пояс начинается с ровной спины в планке и точного контроля каждого повторения.»"
     },
     astronaut: {
-      name: "Флинт-Космонавт",
+      name: "Флинт Космонавт",
       price: "Магазин: 750 монет",
       accent: "blue",
       emotions: ["./assets/flint/fox_skin2_happy.webp", "./assets/flint/fox_skin2_thumbsup.webp"],
-      quote: "«Гравитация сегодня бессильна: закрываем дневную норму шагов и летим к новому рекорду.»"
+      quote: "«Гравитация сегодня бессильна: закрываем дневную норму шагов и выходим на новый рекорд.»"
     },
     vacation: {
-      name: "Флинт-Отпускник",
+      name: "Флинт Отпускник",
       price: "Магазин: 600 монет",
       accent: "green",
       emotions: ["./assets/flint/fox_skin3_happy.webp", "./assets/flint/fox_skin3_thumbsup.webp"],
-      quote: "«Даже на отдыхе легко держать форму: пара стаканов воды, прогулка и лёгкий ужин по КБЖУ.»"
+      quote: "«Даже на отдыхе легко держать форму: пара стаканов воды, прогулка и лёгкий ужин по балансу БЖУ.»"
     },
     santa: {
       name: "Флинт Дед Мороз",
       price: "Магазин: 1 000 монет",
       accent: "red",
       emotions: ["./assets/flint/fox_skin4_happy.webp", "./assets/flint/fox_skin4_thumbsup.webp"],
-      quote: "«Лучший подарок себе на праздники: сохранённая серия дней и отличное самочувствие.»"
+      quote: "«Лучший подарок себе на праздники: сохранённая серия активных дней и бодрое самочувствие.»"
     },
     skier: {
-      name: "Флинт-Лыжник",
+      name: "Флинт Лыжник",
       price: "Магазин: 1 000 монет",
       accent: "blue",
       emotions: ["./assets/flint/fox_skin5_happy.webp", "./assets/flint/fox_skin5_thumbsup.webp"],
-      quote: "«Холод не повод пропускать кардио: включай быструю серию бёрпи прямо дома.»"
+      quote: "«Мороз за окном не мешает разминке: включай короткую серию приседаний и бёрпи прямо дома.»"
     },
     super: {
       name: "Супер-Флинт",
       price: "Магазин: 1 500 монет",
       accent: "red",
       emotions: ["./assets/flint/fox_skin6_happy.webp", "./assets/flint/fox_skin6_thumbsup.webp"],
-      quote: "«Суперсила собирается из маленьких ежедневных побед: ещё один подход и цель закрыта.»"
+      quote: "«Суперсила складывается из маленьких ежедневных шагов: ещё один подход и цель дня закрыта.»"
     },
     chef: {
-      name: "Ультра-Флинт Шеф-повар",
+      name: "Флинт Шеф-повар",
       price: "Магазин: 1 500 монет",
       accent: "gold",
       emotions: ["./assets/flint/fox_hardcore_skin_happy.webp", "./assets/flint/fox_hardcore_skin_thumbsup.webp"],
-      quote: "«Сфотографируй тарелку перед обедом: разберём состав, белки и точную порцию за секунды.»"
+      quote: "«Сфотографируй тарелку перед обедом: разберём состав, белки и точную порцию за пару секунд.»"
     }
   };
 
@@ -432,8 +557,7 @@
     });
   }
 
-  // 6b. Live News Loader + Interactive News filter (news.html)
-  var NEWS_API_URL = "https://functions.yandexcloud.net/d4etiipheuend1karoir?action=public_news";
+  // 8. Live News Feed (news.html)
   var NEWS_CAT_LABELS = {
     release: "Релиз",
     tech: "ИИ и облако",
@@ -463,7 +587,6 @@
       var visible = filter === "all" || cat === filter;
       if (visible) {
         entry.removeAttribute("hidden");
-        entry.classList.add("is-visible");
         shown += 1;
       } else {
         entry.setAttribute("hidden", "");
@@ -492,18 +615,21 @@
     });
   });
 
+  var newsControls = document.getElementById("news-controls");
+  var newsLoading = document.getElementById("news-loading");
   var newsLiveWrap = document.getElementById("news-live-wrap");
   var newsEmptyState = document.getElementById("news-empty-state");
   var newsFeedEl = document.getElementById("news-feed");
-  var subpageMain = document.querySelector(".subpage-main");
 
   if (newsLiveWrap && newsFeedEl && typeof fetch === "function") {
-    fetch(NEWS_API_URL, { method: "GET", headers: { Accept: "application/json" } })
+    fetch(API_BASE + "?action=public_news", { method: "GET", headers: { Accept: "application/json" } })
       .then(function (res) {
         return res.ok ? res.json() : null;
       })
       .then(function (data) {
+        if (newsLoading) newsLoading.setAttribute("hidden", "");
         if (!data || !data.success || !Array.isArray(data.items) || data.items.length === 0) {
+          if (newsEmptyState) newsEmptyState.removeAttribute("hidden");
           return;
         }
         newsFeedEl.textContent = "";
@@ -535,9 +661,9 @@
           var bodyCol = document.createElement("div");
           bodyCol.className = "news-body";
 
-          var h3 = document.createElement("h3");
-          h3.textContent = item.title || "";
-          bodyCol.appendChild(h3);
+          var h2 = document.createElement("h2");
+          h2.textContent = item.title || "";
+          bodyCol.appendChild(h2);
 
           var paragraphs = String(item.body || "")
             .split(/\n+/)
@@ -554,17 +680,17 @@
           newsFeedEl.appendChild(article);
         });
 
-        if (newsEmptyState) newsEmptyState.setAttribute("hidden", "");
+        if (newsControls) newsControls.removeAttribute("hidden");
         newsLiveWrap.removeAttribute("hidden");
-        if (subpageMain) subpageMain.classList.add("has-live-news");
         applyNewsFilter("all");
       })
       .catch(function () {
-        // При сетевой ошибке оставляем аккуратную заглушку без поломки страницы
+        if (newsLoading) newsLoading.setAttribute("hidden", "");
+        if (newsEmptyState) newsEmptyState.removeAttribute("hidden");
       });
   }
 
-  // 6c. Active nav link highlighting on scroll
+  // 9. Active nav link highlighting on scroll
   var navLinks = document.querySelectorAll(".site-nav a[href^='#']");
   var trackedSections = [];
   navLinks.forEach(function (a) {
@@ -573,7 +699,7 @@
     if (sec) trackedSections.push({ link: a, sec: sec });
   });
   function syncActiveNav() {
-    var scrollPos = window.scrollY + 140;
+    var scrollPos = window.scrollY + 150;
     var activeItem = null;
     for (var i = 0; i < trackedSections.length; i++) {
       if (trackedSections[i].sec.offsetTop <= scrollPos) {
@@ -587,7 +713,7 @@
   syncActiveNav();
   window.addEventListener("scroll", syncActiveNav, { passive: true });
 
-  // 7. Scroll reveal (staggeredSlideIn)
+  // 10. Scroll reveal
   var revealNodes = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealNodes.length > 0) {
     var io = new IntersectionObserver(
@@ -599,7 +725,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
     );
     revealNodes.forEach(function (el) {
       io.observe(el);
