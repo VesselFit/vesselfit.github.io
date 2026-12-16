@@ -79,18 +79,35 @@
     });
   }
 
-  // 4. Sync dynamic RuStore URL from public_config
+  // 4. Sync dynamic RuStore / APK URLs and version from public_config
   if (typeof fetch === "function") {
     fetch(API_BASE + "?action=public_config", { method: "GET", headers: { Accept: "application/json" } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (payload) {
-        var url = payload && payload.config && typeof payload.config.rustore_url === "string"
-          ? payload.config.rustore_url.trim()
-          : "";
+        var cfg = payload && payload.config ? payload.config : null;
+        if (!cfg) return;
+
+        var url = typeof cfg.rustore_url === "string" ? cfg.rustore_url.trim() : "";
         if (url && /^https?:\/\//i.test(url)) {
           document.querySelectorAll(".js-rustore-link").forEach(function (a) {
             a.setAttribute("href", url);
           });
+        }
+
+        var remoteStrings = cfg.remote_strings && typeof cfg.remote_strings === "object" ? cfg.remote_strings : null;
+        var apkUrl = remoteStrings && typeof remoteStrings.apk_download_url === "string"
+          ? remoteStrings.apk_download_url.trim()
+          : "";
+        if (apkUrl && /^https?:\/\//i.test(apkUrl)) {
+          document.querySelectorAll(".js-apk-link").forEach(function (a) {
+            a.setAttribute("href", apkUrl);
+          });
+        }
+
+        var verName = typeof cfg.latest_version_name === "string" ? cfg.latest_version_name.trim() : "";
+        var verEl = document.getElementById("dl-version-name");
+        if (verName && verEl) {
+          verEl.textContent = verName;
         }
       })
       .catch(function () {});

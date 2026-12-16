@@ -412,6 +412,26 @@ button {
   border-radius: 18px;
 }
 
+.tactile-btn-green {
+  background: #059669;
+  box-shadow:
+    0 5px 0 #047857,
+    0 16px 32px -12px rgba(5, 150, 105, 0.48);
+}
+
+.tactile-btn-green:hover {
+  background: #10B981;
+  box-shadow:
+    0 6px 0 #047857,
+    0 20px 36px -12px rgba(16, 185, 129, 0.56);
+}
+
+.tactile-btn-green:active {
+  box-shadow:
+    0 1px 0 #047857,
+    0 6px 14px -8px rgba(5, 150, 105, 0.4);
+}
+
 /* ==========================================================================
    Connected Segmented Control (Non-button mode/filter selection)
    ========================================================================== */
@@ -1513,6 +1533,226 @@ button {
 }
 
 /* ==========================================================================
+   Download Page (download.html — RuStore & Direct APK)
+   ========================================================================== */
+.download-page-head {
+  padding-top: clamp(34px, 5vw, 60px);
+  padding-bottom: clamp(56px, 7vw, 88px);
+}
+
+.download-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px;
+  margin-bottom: clamp(32px, 4.5vw, 48px);
+}
+
+.download-head-copy h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.download-head-copy p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.download-release-meta {
+  margin-top: 14px !important;
+  font-size: var(--text-sm) !important;
+  color: var(--muted);
+}
+
+.download-release-meta strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.download-head-mascot {
+  width: clamp(118px, 13vw, 164px);
+  height: auto;
+  filter: drop-shadow(0 20px 26px rgba(11, 18, 32, 0.14));
+}
+
+.download-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  align-items: stretch;
+}
+
+.download-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(26px, 3.8vw, 40px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-stage);
+}
+
+.download-option-primary {
+  background:
+    radial-gradient(80% 70% at 100% 0%, rgba(255, 109, 0, 0.10) 0%, transparent 65%),
+    var(--surface);
+}
+
+.download-option-dark {
+  background: var(--stage-dark-bg);
+  border-color: var(--stage-dark-line);
+  color: var(--stage-dark-ink);
+  box-shadow: 0 28px 60px -34px rgba(11, 18, 32, 0.52);
+}
+
+.download-option-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.download-option-icon {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.download-option-icon-rustore {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.download-option-icon-apk {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34D399;
+}
+
+.download-option h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.download-option-dark h2 {
+  color: #FFFFFF;
+}
+
+.download-option-sub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.download-option-dark .download-option-sub {
+  color: var(--stage-dark-muted);
+}
+
+.clean-list-dark li {
+  color: var(--stage-dark-ink);
+}
+
+.clean-list-dark li::before {
+  background: #34D399;
+}
+
+.clean-list-dark code {
+  font-family: inherit;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.download-option-action {
+  padding-top: 8px;
+}
+
+.download-option-action .tactile-btn {
+  width: 100%;
+}
+
+.install-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+
+.install-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.install-step-num {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.install-steps h3 {
+  margin: 0 0 6px;
+  font-size: var(--text-body);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.install-steps p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--muted);
+}
+
+.download-footnote {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.download-footnote p {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+.download-footnote a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.download-footnote a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
    Scroll Reveal (Visible at rest if JS fails; brisk ease-out)
    ========================================================================== */
 .reveal {
@@ -1554,11 +1794,18 @@ button {
   .camera-grid,
   .wardrobe-stage,
   .download-band,
+  .download-head-grid,
+  .download-options-grid,
+  .install-steps,
   .editorial-split,
   .scan-tips-grid,
   .privacy-list,
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .download-head-mascot {
+    display: none;
   }
 
   .showcase-workbench > *,
